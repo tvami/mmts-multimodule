@@ -14,16 +14,16 @@ You need a 32 GB SD card (16 GB is a few MB too small).
 
 ```bash
 L=https://cernbox.cern.ch/remote.php/dav/public-files/gA7anszJiATLSSR
-curl -L -o kria-mmts-20261013.img.gz $L/kria-mmts-20261013.img.gz
-sha256sum kria-mmts-20261013.img.gz
+curl -L -o kria-mmts-20261214.img.gz $L/kria-mmts-20261214.img.gz
+sha256sum kria-mmts-20261214.img.gz
 ```
 
 The hash must be
-`6849d162dc1a01814b01e3d08e693118b9e98725adeb0c1d76a7766914df254a`.
+`89ea3f3b30f8907695b4ef6b88674eb6f98584886c74977839f070c3a5e8dd77`.
 If it is not, download again.
 
 If you have xrootd and read access to the folder:
-`xrdcp root://eosuser.cern.ch//eos/user/t/tvami/forMACs/kria-mmts-20261013.img.gz .`
+`xrdcp root://eosuser.cern.ch//eos/user/t/tvami/forMACs/kria-mmts-20261214.img.gz .`
 
 Find the card and write it. `dd` erases whatever device you name, so check the
 size matches the card.
@@ -31,7 +31,7 @@ size matches the card.
 ```bash
 lsblk -d -o NAME,SIZE,MODEL
 sudo umount /dev/sdX* 2>/dev/null
-gunzip -c kria-mmts-20261013.img.gz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
+gunzip -c kria-mmts-20261214.img.gz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
 sync
 ```
 

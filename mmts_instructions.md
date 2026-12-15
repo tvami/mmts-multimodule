@@ -392,14 +392,15 @@ Public CERNBox link, no sign-in needed.
 
 | | |
 |---|---|
-| file | `kria-mmts-20261013.img.gz` |
-| download | 7,370,545,571 bytes (7.4 GB) |
+| file | `kria-mmts-20261214.img.gz` |
+| made | 2026-12-14 from a production UCSB Kria (i2cx2 firmware active), tested with an LD Five bring-up |
+| download | 4,189,334,663 bytes (4.2 GB) |
 | written to the card | 15,934,160,896 bytes (15.9 GB) |
-| sha256 of the download | `6849d162dc1a01814b01e3d08e693118b9e98725adeb0c1d76a7766914df254a` |
+| sha256 of the download | `89ea3f3b30f8907695b4ef6b88674eb6f98584886c74977839f070c3a5e8dd77` |
 | public link, browser | `https://cernbox.cern.ch/s/gA7anszJiATLSSR` (the `forMACs` folder) |
-| public link, file only | `https://cernbox.cern.ch/remote.php/dav/public-files/gA7anszJiATLSSR/kria-mmts-20261013.img.gz` |
-| EOS path | `/eos/user/t/tvami/forMACs/kria-mmts-20261013.img.gz`, by `xrdcp` from `root://eosuser.cern.ch/` |
-| fallback | the 09-08 image `kria11-ucsb-20260908.img.gz` (5.1 GB, sha256 `1a5dc548…`, writes 10.7 GB), public link `https://cernbox.cern.ch/s/vCNbETZNHUdHyCS/download`, no sign-in |
+| public link, file only | `https://cernbox.cern.ch/remote.php/dav/public-files/gA7anszJiATLSSR/kria-mmts-20261214.img.gz` |
+| EOS path | `/eos/user/t/tvami/forMACs/kria-mmts-20261214.img.gz`, by `xrdcp` from `root://eosuser.cern.ch/` |
+| fallback | the 10-13 image `kria-mmts-20261013.img.gz` (7.4 GB, sha256 `6849d162…`, writes 15.9 GB), same folder and links |
 
 Use a **32 GB** card; 16 GB is a few MB too small. The image has no ssh host
 keys, so the first ssh shows a new host key.
@@ -411,9 +412,9 @@ keys, so the first ssh shows a new host key.
 ```bash
 cd "$MMTS_ROOT"
 L=https://cernbox.cern.ch/remote.php/dav/public-files/gA7anszJiATLSSR
-curl -L -o kria-mmts-20261013.img.gz        $L/kria-mmts-20261013.img.gz
-curl -L -o kria-mmts-20261013.img.gz.sha256 $L/kria-mmts-20261013.img.gz.sha256
-ls -l kria-mmts-20261013.img.gz
+curl -L -o kria-mmts-20261214.img.gz        $L/kria-mmts-20261214.img.gz
+curl -L -o kria-mmts-20261214.img.gz.sha256 $L/kria-mmts-20261214.img.gz.sha256
+ls -l kria-mmts-20261214.img.gz
 ```
 
 In a browser, click the file; `.../s/gA7anszJiATLSSR/download` gives a tar of
@@ -425,8 +426,8 @@ proxy:
 **(on the lab computer, or any machine with xrootd)**
 
 ```bash
-xrdcp root://eosuser.cern.ch//eos/user/t/tvami/forMACs/kria-mmts-20261013.img.gz .
-xrdcp root://eosuser.cern.ch//eos/user/t/tvami/forMACs/kria-mmts-20261013.img.gz.sha256 .
+xrdcp root://eosuser.cern.ch//eos/user/t/tvami/forMACs/kria-mmts-20261214.img.gz .
+xrdcp root://eosuser.cern.ch//eos/user/t/tvami/forMACs/kria-mmts-20261214.img.gz.sha256 .
 ```
 
 `[3010] Unable to open file ... Operation not permitted` means you lack folder
@@ -438,13 +439,13 @@ fails to boot.
 **(on the lab computer, Linux)**
 
 ```bash
-sha256sum kria-mmts-20261013.img.gz
+sha256sum kria-mmts-20261214.img.gz
 ```
 
 **(on the lab computer, macOS)**
 
 ```bash
-shasum -a 256 kria-mmts-20261013.img.gz
+shasum -a 256 kria-mmts-20261214.img.gz
 ```
 
 It must match the table; otherwise download again.
@@ -478,7 +479,7 @@ Substitute the device you confirmed.
 
 ```bash
 sudo umount /dev/sdX* 2>/dev/null
-gunzip -c kria-mmts-20261013.img.gz \
+gunzip -c kria-mmts-20261214.img.gz \
   | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
 sync
 ```
@@ -487,7 +488,7 @@ sync
 
 ```bash
 diskutil unmountDisk /dev/diskN
-gunzip -c kria-mmts-20261013.img.gz | sudo dd of=/dev/rdiskN bs=4m
+gunzip -c kria-mmts-20261214.img.gz | sudo dd of=/dev/rdiskN bs=4m
 sync
 diskutil eject /dev/diskN
 ```
