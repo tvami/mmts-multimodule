@@ -639,7 +639,7 @@ or after a `findslot.py` `[Errno 5]` at 0.9.
 **(on the Kria)**
 
 ```bash
-sudo fw-loader load multimodule-hd-tester-trophy-v3
+sudo fw-loader load multimodule-hd-tester-trophy-v3-rxeq4-i2cx2
 sudo kconn_pwr on
 ```
 
@@ -711,7 +711,7 @@ Routine form (LD Full; your type's section has the line per slot):
 
 ```bash
 cd ~/multimodule
-MMTS_FW=multimodule-hd-tester-trophy-v3 EXPECT_ROCS=3 ~/up_verified.sh A --board LD-Full
+MMTS_FW=multimodule-hd-tester-trophy-v3-rxeq4-i2cx2 EXPECT_ROCS=3 ~/up_verified.sh A --board LD-Full
 ```
 
 Set `EXPECT_ROCS` to your board's count (default 3), or a partial enable is
@@ -727,9 +727,9 @@ Then sweep, keeping your own `--board` and `EXPECT_ROCS`:
 run one line at a time and stop at the one that draws current)**
 
 ```bash
-MMTS_FW=multimodule-hd-tester-trophy-v3 EXPECT_ROCS=3 ~/up_verified.sh A --board LD-Full --module 1
-MMTS_FW=multimodule-hd-tester-trophy-v3 EXPECT_ROCS=3 ~/up_verified.sh A --board LD-Full --module 2
-MMTS_FW=multimodule-hd-tester-trophy-v3 EXPECT_ROCS=3 ~/up_verified.sh A --board LD-Full --module 3
+MMTS_FW=multimodule-hd-tester-trophy-v3-rxeq4-i2cx2 EXPECT_ROCS=3 ~/up_verified.sh A --board LD-Full --module 1
+MMTS_FW=multimodule-hd-tester-trophy-v3-rxeq4-i2cx2 EXPECT_ROCS=3 ~/up_verified.sh A --board LD-Full --module 2
+MMTS_FW=multimodule-hd-tester-trophy-v3-rxeq4-i2cx2 EXPECT_ROCS=3 ~/up_verified.sh A --board LD-Full --module 3
 ```
 
 If none draws current, see the low-current row of 12.3. Other scripts take
@@ -966,7 +966,7 @@ either; it redoes the bring-up (costly on the bus of 12.4).
 
 ```bash
 cd ~/multimodule
-MMTS_FW=multimodule-hd-tester-trophy-v3 EXPECT_ROCS=<N> ~/up_verified.sh <SLOT> --board <BOARD>
+MMTS_FW=multimodule-hd-tester-trophy-v3-rxeq4-i2cx2 EXPECT_ROCS=<N> ~/up_verified.sh <SLOT> --board <BOARD>
 ```
 
 `up_verified.sh` kills any leftover i2c-server first (12.1). With a
@@ -1194,7 +1194,7 @@ POWER= SKIP_PROBE=1 "$MM/run_slot.sh" A initLD-Full-3b LD-Full 3 ldfull 5
 
 ```bash
 cd ~/multimodule
-MMTS_FW=multimodule-hd-tester-trophy-v3 EXPECT_ROCS=3 ~/up_verified.sh A --board LD-Full
+MMTS_FW=multimodule-hd-tester-trophy-v3-rxeq4-i2cx2 EXPECT_ROCS=3 ~/up_verified.sh A --board LD-Full
 ```
 
 **(on the lab computer)**
@@ -1210,7 +1210,7 @@ PED_BOARD=LD-Full "$MM/ped_run.sh" A 5 ldfull 10000
 
 ```bash
 cd ~/multimodule
-MMTS_FW=multimodule-hd-tester-trophy-v3 EXPECT_ROCS=3 ~/up_verified.sh B --board LD-Full
+MMTS_FW=multimodule-hd-tester-trophy-v3-rxeq4-i2cx2 EXPECT_ROCS=3 ~/up_verified.sh B --board LD-Full
 ```
 
 **(on the lab computer)**
@@ -1226,7 +1226,7 @@ PED_BOARD=LD-Full "$MM/ped_run.sh" B 5 ldfull 10000
 
 ```bash
 cd ~/multimodule
-MMTS_FW=multimodule-hd-tester-trophy-v3 EXPECT_ROCS=3 ~/up_verified.sh C --board LD-Full
+MMTS_FW=multimodule-hd-tester-trophy-v3-rxeq4-i2cx2 EXPECT_ROCS=3 ~/up_verified.sh C --board LD-Full
 ```
 
 **(on the lab computer)**
@@ -1333,6 +1333,8 @@ sudo fw-loader list
 sudo fw-loader load multimodule-hd-tester-trophy-v3
 ```
 
+The RPM has only the plain build. On a Kria flashed with the image, load `multimodule-hd-tester-trophy-v3-rxeq4-i2cx2` instead (B5).
+
 Without a loaded bitstream (fresh boot), bring-up dies at `[pwr]` with
 `[Errno 2] ... '/dev/i2c-2'`.
 
@@ -1380,7 +1382,7 @@ Expect 3. Re-run this block after every firmware install (B3).
 
 ## B5. The equalized bitstream
 
-Use firmware release `2026_09_01_16_56_41.49751f37` or later (the RPM of B3), with `MMTS_FW=multimodule-hd-tester-trophy-v3`.
+Use `multimodule-hd-tester-trophy-v3-rxeq4-i2cx2`, the build every UCSB shelf runs. It is on the Kria image (Route A) and adds the I2C fix and DAQ receive equalization that the extender board needs: without them a bring-up fails at the first mux switch write (`Errno 5`), or the pedestals fail CRC on most halves. The bench scripts pick it automatically when `MMTS_FW` is unset. The RPM of B3 has only the plain `multimodule-hd-tester-trophy-v3`, which works only without the extender.
 
 ## B6. Open the three ports
 
@@ -1739,7 +1741,7 @@ half-ROCs below corruption 1.0, robust σ 0.741 ADC, a full gate first try,
 | `elink link_capture_daq.linkN is not aligned` | Re-run bring-up; `--realign` does not fix it |
 | `gpiofind: Permission denied` | Add the gpiochip udev rule. Section B7 |
 | `daq-server` logs `Permission denied` then `impossible to process configure when state is Error` | Add the uio udev rule (B7), then restart `daq-server` |
-| `fw-loader load: error: the following arguments are required: firmware` | Name the design: `multimodule-hd-tester-trophy-v3`. Section 0.5 |
+| `fw-loader load: error: the following arguments are required: firmware` | Name the design: `multimodule-hd-tester-trophy-v3-rxeq4-i2cx2`. Section 0.5 |
 | `sed: -e expression #1, char 49: extra characters after command`, and the echoed line shows `done` where you typed `!d` | Use the loop as written in B4 |
 | Bring-up dies at `[pwr]` with `[Errno 2] ... '/dev/i2c-2'` | `fw-loader load` first |
 | Repeated `[Errno 13] Permission denied: '/dev/i2c-2'` after many reloads | Reboot the Kria |
