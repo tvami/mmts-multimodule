@@ -201,7 +201,7 @@ export SCRIPTS=$MMTS_ROOT/hexactrl-sw/hexactrl-script
 export KRIA_USER=daq
 export HEXACTRL=/opt/hexactrl/ROCv3-alper-dev
 export MMTS_VENV=$MMTS_ROOT/venv
-export MMTS_FW=multimodule-hd-tester-trophy-v3
+export MMTS_FW=multimodule-hd-tester-trophy-v3-i2cx2
 export RESULTS_DIR=$MMTS_ROOT/Results
 export GUI_HEXMAP=$MMTS_ROOT/gui-hexmap
 export PATH=$HEXACTRL/bin:$PATH
@@ -528,10 +528,13 @@ for the lease and a fixed address.
 **(on the Kria)**
 
 ```bash
-sudo fw-loader load multimodule-hd-tester-trophy-v3
+sudo fw-loader load multimodule-hd-tester-trophy-v3-i2cx2
 ls -l /dev/i2c-2 /dev/uio0; gpiofind Multiplex_A
 grep -c 'id="TOP_[ABC]"' /opt/cms-hgcal-firmware/hgc-test-systems/active/uHAL_xml/connections.xml
-cd ~/multimodule && python3 findslot.py
+cd ~/multimodule
+# not on the 12-14 image: fetch it, or scp it from a clone of this repo
+[ -f findslot.py ] || curl -sfO https://raw.githubusercontent.com/tvami/mmts-multimodule/main/findslot.py
+python3 findslot.py
 ```
 
 The `grep` must print `3`; otherwise do B4 (a firmware install may have restored

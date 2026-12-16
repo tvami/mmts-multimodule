@@ -5,14 +5,19 @@ A NACK'd read wedges this bench's PL I2C master, so each slot is probed in its
 own attempt and the master is reset with `fw-loader load` (payload power, and
 therefore the power management board's EN_Mx latch, is preserved) between them.
 """
-import subprocess, sys, time
+import os, subprocess, sys, time
 from smbus2 import SMBus
+
+# i2cx2 is needed with the extender board; older images lack it.
+FW = os.environ.get("MMTS_FW", "multimodule-hd-tester-trophy-v3-i2cx2")
+if not os.path.isdir(f"/opt/cms-hgcal-firmware/hgc-test-systems/{FW}"):
+    FW = "multimodule-hd-tester-trophy-v3"
 
 SWITCH = {"A": 0x71, "B": 0x73, "C": 0x77}
 ROC_ADDRS = (0x08, 0x18, 0x28)
 
 def reset_master():
-    subprocess.run(["sudo", "fw-loader", "load", "multimodule-hd-tester-trophy-v3"],
+    subprocess.run(["sudo", "fw-loader", "load", FW],
                    check=True, stdout=subprocess.DEVNULL)
     time.sleep(2)
 
