@@ -163,7 +163,7 @@ Then log out of the Kria and back in, so the new groups apply.
 The bench, **on the Kria**:
 
 ```bash
-sudo fw-loader load multimodule-hd-tester-trophy-v3-i2cx2
+sudo fw-loader load multimodule-hd-tester-trophy-v3-rxeq4-i2cx2
 cd ~/multimodule
 # not on the 12-14 image: fetch it, or scp it from a clone of this repo
 [ -f findslot.py ] || curl -sfO https://raw.githubusercontent.com/tvami/mmts-multimodule/main/findslot.py

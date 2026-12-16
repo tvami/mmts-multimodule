@@ -201,7 +201,7 @@ export SCRIPTS=$MMTS_ROOT/hexactrl-sw/hexactrl-script
 export KRIA_USER=daq
 export HEXACTRL=/opt/hexactrl/ROCv3-alper-dev
 export MMTS_VENV=$MMTS_ROOT/venv
-export MMTS_FW=multimodule-hd-tester-trophy-v3-i2cx2
+export MMTS_FW=multimodule-hd-tester-trophy-v3-rxeq4-i2cx2
 export RESULTS_DIR=$MMTS_ROOT/Results
 export GUI_HEXMAP=$MMTS_ROOT/gui-hexmap
 export PATH=$HEXACTRL/bin:$PATH
@@ -528,7 +528,7 @@ for the lease and a fixed address.
 **(on the Kria)**
 
 ```bash
-sudo fw-loader load multimodule-hd-tester-trophy-v3-i2cx2
+sudo fw-loader load multimodule-hd-tester-trophy-v3-rxeq4-i2cx2
 ls -l /dev/i2c-2 /dev/uio0; gpiofind Multiplex_A
 grep -c 'id="TOP_[ABC]"' /opt/cms-hgcal-firmware/hgc-test-systems/active/uHAL_xml/connections.xml
 cd ~/multimodule

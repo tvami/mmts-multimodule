@@ -8,10 +8,12 @@ therefore the power management board's EN_Mx latch, is preserved) between them.
 import os, subprocess, sys, time
 from smbus2 import SMBus
 
-# i2cx2 is needed with the extender board; older images lack it.
-FW = os.environ.get("MMTS_FW", "multimodule-hd-tester-trophy-v3-i2cx2")
-if not os.path.isdir(f"/opt/cms-hgcal-firmware/hgc-test-systems/{FW}"):
-    FW = "multimodule-hd-tester-trophy-v3"
+# Unset: rxeq4-i2cx2 (what UCSB runs), else i2cx2, else plain v3 (older images).
+FW = os.environ.get("MMTS_FW") or next(
+    (d for d in ("multimodule-hd-tester-trophy-v3-rxeq4-i2cx2",
+                 "multimodule-hd-tester-trophy-v3-i2cx2")
+     if os.path.isdir(f"/opt/cms-hgcal-firmware/hgc-test-systems/{d}")),
+    "multimodule-hd-tester-trophy-v3")
 
 SWITCH = {"A": 0x71, "B": 0x73, "C": 0x77}
 ROC_ADDRS = (0x08, 0x18, 0x28)
